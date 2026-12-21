@@ -23,7 +23,7 @@ use alloc::vec::Vec;
 use alloy_primitives::{Address, Bytes, TxKind, U256, address};
 #[cfg(feature = "async")]
 use core::future::Future;
-use core::mem::DropGuard;
+use crate::drop_guard::DropGuard;
 
 /// Caller address used by execution-layer system calls.
 pub const SYSTEM_ADDRESS: Address = address!("0xfffffffffffffffffffffffffffffffffffffffe");

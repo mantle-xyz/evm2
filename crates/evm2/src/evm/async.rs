@@ -290,7 +290,7 @@ impl<'a, R> FiberFuture<'a, R> {
             };
             let current = NonNull::from(&mut current);
             CURRENT.set(Some(current));
-            let _reset = core::mem::DropGuard::new(previous, |previous| CURRENT.set(previous));
+            let _reset = crate::drop_guard::DropGuard::new(previous, |previous| CURRENT.set(previous));
             Ok(func())
         };
         // SAFETY: The coroutine is stored inside `FiberFuture<'a, R>`, which is tied to the
